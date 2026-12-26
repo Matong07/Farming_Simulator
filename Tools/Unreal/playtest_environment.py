@@ -43,7 +43,8 @@ def tick(delta):
             pawn = unreal.GameplayStatics.get_player_pawn(world, 0)
             controller = unreal.GameplayStatics.get_player_controller(world, 0)
             if not pawn or not controller: return
-            door = unreal.GameplayStatics.get_all_actors_of_class(world, unreal.load_class(None,"/Script/DreamFarm.FarmDoor"))[0]
+            doors = unreal.GameplayStatics.get_all_actors_of_class(world, unreal.load_class(None,"/Script/DreamFarm.FarmDoor"))
+            door = next(d for d in doors if d.get_actor_location().x > -2000)
             for x, y, expected in [(-1448,0,12),(-1550,0,30),(-2220,-560,86)]:
                 hit = unreal.SystemLibrary.line_trace_single_for_objects(world, unreal.Vector(x,y,200), unreal.Vector(x,y,-50),
                     [unreal.ObjectTypeQuery.OBJECT_TYPE_QUERY1], False, [], unreal.DrawDebugTrace.NONE, True)
